@@ -40,10 +40,9 @@ RUN apt-get update && \
     git config --system url."https://github.com/".insteadOf ssh://git@github.com/ && \
     # 更新 npm 并安装全局包
     npm install -g npm@latest && \
-    npm install -g openclaw@2026.3.11 opencode-ai@latest playwright playwright-extra puppeteer-extra-plugin-stealth @steipete/bird && \
-    # 安装 bun 和 qmd
+    npm install -g openclaw@2026.3.11 opencode-ai@latest playwright playwright-extra puppeteer-extra-plugin-stealth @steipete/bird @tobilu/qmd && \
+    # 安装 bun（供运行时使用）
     curl -fsSL https://bun.sh/install | BUN_INSTALL=/usr/local bash && \
-    /usr/local/bin/bun install -g @tobilu/qmd && \
     # 安装 Playwright 浏览器依赖
     npx playwright install chromium --with-deps && \
     # 清理 apt 缓存
